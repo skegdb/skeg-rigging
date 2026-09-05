@@ -316,8 +316,10 @@ impl Tenant {
             return Ok(());
         }
         let mut inner = self.inner.lock();
-        inner.index.consolidate()?;
-        Ok(())
+        match inner.index.consolidate()? {
+            skeg_vector::FinishOutcome::Committed => Ok(()),
+            skeg_vector::FinishOutcome::CommittedCleanupFailed(error) => Err(error.into()),
+        }
     }
 
     /// Create a brand-new tenant at `path`. Fails with
