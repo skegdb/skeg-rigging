@@ -277,9 +277,15 @@ impl Tenant {
             )));
         }
         let mut inner = self.inner.lock();
+        // The index too, not only the sidecar: a row left in the index is still a
+        // candidate for every query, and a query over-samples by a fixed amount,
+        // so rows deleted around it would fill its answer with nothing. The
+        // tombstone is durable in the index's log at once; the sidecar waits for
+        // `flush`, as the contract allows.
+        let in_index = inner.index.delete(record_id.0)?;
         let before = inner.sidecar.records.len();
         inner.sidecar.records.retain(|r| r.record_id != record_id.0);
-        let removed = inner.sidecar.records.len() != before;
+        let removed = inner.sidecar.records.len() != before || in_index;
         drop(inner);
         if removed {
             self.emit(Event::RecordDeleted { record_id });
@@ -316,8 +322,10 @@ impl Tenant {
             return Ok(());
         }
         let mut inner = self.inner.lock();
-        inner.index.consolidate()?;
-        Ok(())
+        match inner.index.consolidate()? {
+            skeg_vector::FinishOutcome::Committed => Ok(()),
+            skeg_vector::FinishOutcome::CommittedCleanupFailed(error) => Err(error.into()),
+        }
     }
 
     /// Create a brand-new tenant at `path`. Fails with
