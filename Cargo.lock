@@ -1185,10 +1185,11 @@ checksum = "703d5c7ef118737c72f1af64ad2f6f8c5e1921f818cdcb97b8fe6fc69bf66214"
 [[package]]
 name = "skeg-platform"
 version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7fca6933d534af0b262a7cfd9fe0f58e6cc3cfb1bc72f0d1bffa95ff08d6d8b1"
 dependencies = [
  "libc",
  "memmap2",
- "thiserror",
  "tokio",
  "tracing",
 ]
@@ -1233,17 +1234,20 @@ dependencies = [
 [[package]]
 name = "skeg-simd"
 version = "0.1.7"
-dependencies = [
- "thiserror",
-]
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "82b12ef61312c74148bb7be57331feb5a7e28b2287bc9d7a0e882ffb1d5fdae7"
 
 [[package]]
 name = "skeg-telemetry"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8a03368663cef18104ed91d12a7adba256b8f38646b57b28a6294169919366dc"
 
 [[package]]
 name = "skeg-vector"
 version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "de3d79efd0b72d72ef7e9a327588616961170d318914ebb678d290e4128c5d20"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1257,7 +1261,6 @@ dependencies = [
  "skeg-simd",
  "skeg-telemetry",
  "smallvec",
- "thiserror",
  "tracing",
 ]
 
